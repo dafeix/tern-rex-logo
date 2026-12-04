@@ -1,4 +1,4 @@
-/* Rex Dino Logo — Fire-breathing pixel T-Rex (Light/Dark) + mono "Rex" wordmark */
+/* Rex Dino Logo — Fire-breathing pixel T-Rex + pixel "Rex" wordmark (Light & Dark) */
 
 @keyframes rex-fire-breath {
 	0%, 54% {
@@ -84,7 +84,7 @@
 	background-image: url(rex-dino-pixel-dark.svg) !important;
 }
 
-/* Replace "omp" wordmark with monospace "Rex" to pair with pixel dino */
+/* Replace "omp" wordmark with matching 2x pixel-art "Rex" SVG (31x15 -> 62x30) */
 [data-role='omp.welcome.wordmark'],
 .sf-chat-console .sf-card[data-role='omp.welcome'] [data-role='omp.welcome.wordmark'] {
 	font-size: 0 !important;
@@ -98,21 +98,25 @@
 }
 
 [data-role='omp.welcome.wordmark']::before {
-	content: 'Rex';
-	display: inline-block;
-	font: 700 38px/0.9 var(--mono);
-	letter-spacing: -0.04em;
-	color: var(--t1);
+	content: '';
+	display: block;
+	width: 62px;
+	height: 30px;
+	margin-bottom: 3px;
+	background-image: url(rex-wordmark.svg);
+	background-size: 62px 30px;
+	background-repeat: no-repeat;
+	background-position: left center;
+	image-rendering: pixelated;
+}
+
+[data-theme='dark'] [data-role='omp.welcome.wordmark']::before {
+	background-image: url(rex-wordmark-dark.svg);
 }
 
 .sf-chat-spine [data-role='omp.welcome.wordmark']::before {
-	font: 700 15px/28px var(--mono);
-	letter-spacing: -0.02em;
-}
-
-.sf-chat-console .sf-card[data-role='omp.welcome'] [data-role='omp.welcome.wordmark']::before {
-	font-family: var(--mono);
-	font-size: calc(var(--sf-fs) * 2.85);
-	font-weight: 700;
-	line-height: 0.9;
+	width: 31px;
+	height: 15px;
+	margin-bottom: 0;
+	background-size: 31px 15px;
 }
