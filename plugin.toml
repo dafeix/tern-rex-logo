@@ -1,0 +1,7 @@
+schema = 1
+id = "rex-logo"
+name = "Rex Dino Logo"
+version = "0.1.0"
+description = "Cute T-Rex welcome logo for Rex in OMP surfaces."
+window = "window.luau"
+styles = ["styles.css"]

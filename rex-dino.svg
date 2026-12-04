@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="dinoBody" x1="20%" y1="10%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="55%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="dinoBelly" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="dinoSpine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCA5A5"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+    <linearGradient id="crownGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <radialGradient id="cheekGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDA4AF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FDA4AF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g transform="translate(2, 3)">
+    <!-- Soft shadow beneath feet -->
+    <ellipse cx="64" cy="117" rx="35" ry="5" fill="#10B981" fill-opacity="0.22"/>
+
+    <!-- Cute dorsal spikes along tail and back -->
+    <path d="M 27 83 L 17 76 L 30 72 Z" fill="url(#dinoSpine)" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M 34 71 L 23 63 L 36 60 Z" fill="url(#dinoSpine)" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M 40 58 L 28 49 L 42 46 Z" fill="url(#dinoSpine)" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M 45 45 L 34 36 L 49 33 Z" fill="url(#dinoSpine)" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- Back leg -->
+    <path d="M 44 96 C 42 104, 41 112, 46 114 L 55 114 C 58 114, 59 110, 56 107 L 54 96 Z"
+          fill="#10B981" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Main Chibi T-Rex Silhouette -->
+    <path d="M 44 42
+             C 43 24, 56 15, 76 16
+             C 96 17, 110 26, 112 39
+             C 114 49, 106 56, 94 57
+             L 86 57
+             C 91 63, 93 71, 93 80
+             C 93 95, 82 104, 65 105
+             C 47 106, 24 98, 12 84
+             C 8 79, 12 72, 18 75
+             C 28 79, 36 78, 39 70
+             C 42 60, 44 50, 44 42 Z"
+          fill="url(#dinoBody)" stroke="#1E293B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Cream Belly Patch -->
+    <path d="M 88 59
+             C 93 68, 93 84, 83 95
+             C 76 101, 66 102, 59 99
+             C 65 89, 67 74, 65 62
+             C 72 60, 81 58, 88 59 Z"
+          fill="url(#dinoBelly)"/>
+    <path d="M 67 72 Q 77 71 86 73" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-opacity="0.45" stroke-linecap="round"/>
+    <path d="M 66 82 Q 77 81 86 83" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-opacity="0.45" stroke-linecap="round"/>
+    <path d="M 64 92 Q 74 91 81 92" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-opacity="0.45" stroke-linecap="round"/>
+
+    <!-- Little "Rex" Crown -->
+    <path d="M 55 19 L 50 7 L 61 13 L 67 4 L 73 13 L 83 8 L 77 20 Z"
+          fill="url(#crownGrad)" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="67" cy="14.5" r="2.2" fill="#FB7185"/>
+
+    <!-- Happy open smile line + cute little fang -->
+    <path d="M 84 50 Q 97 53 109 46" fill="none" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M 97 50 L 100 56 L 104 49 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Nostril -->
+    <circle cx="101" cy="29" r="2.1" fill="#065F46"/>
+
+    <!-- Cute head spots -->
+    <circle cx="56" cy="28" r="4.2" fill="#10B981" fill-opacity="0.65"/>
+    <circle cx="50" cy="36" r="2.6" fill="#10B981" fill-opacity="0.65"/>
+
+    <!-- Big sparkly chibi eye -->
+    <ellipse cx="78" cy="32" rx="7.5" ry="8.2" fill="#0F172A"/>
+    <circle cx="80.5" cy="29" r="2.8" fill="#FFFFFF"/>
+    <circle cx="75.5" cy="34.5" r="1.4" fill="#FFFFFF" fill-opacity="0.85"/>
+
+    <!-- Rosy blush cheek -->
+    <ellipse cx="71" cy="43" rx="6.8" ry="4.2" fill="url(#cheekGlow)"/>
+
+    <!-- Front chubby leg & cute claws -->
+    <path d="M 66 93
+             C 65 103, 64 112, 69 114
+             L 81 114
+             C 85 114, 85 108, 80 106
+             L 78 94"
+          fill="url(#dinoBody)" stroke="#1E293B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 79 110 L 82 110 M 77 113 L 81 113" stroke="#FEF3C7" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Iconic tiny stubby T-Rex arm -->
+    <path d="M 85 67 C 95 67, 100 70, 98 74 C 97 77, 91 76, 85 74"
+          fill="#6EE7B7" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 97 71 L 100 71 M 96 74 L 99 75" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

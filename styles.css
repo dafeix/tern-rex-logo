@@ -1,0 +1,118 @@
+/* Rex Dino Logo — Fire-breathing pixel T-Rex (Light/Dark) + mono "Rex" wordmark */
+
+@keyframes rex-fire-breath {
+	0%, 54% {
+		background-position: 0px 0px;
+	}
+	58% {
+		background-position: -64px 0px;
+	}
+	64% {
+		background-position: -128px 0px;
+	}
+	72% {
+		background-position: -192px 0px;
+	}
+	80% {
+		background-position: -256px 0px;
+	}
+	88% {
+		background-position: -320px 0px;
+	}
+	95%, 100% {
+		background-position: 0px 0px;
+	}
+}
+
+/* Hide default OMP SVG and the braille triangle morph overlay on the logo itself */
+[data-role='omp.welcome.logo'] .sf-img-svg,
+[data-role='omp.welcome.logo']::after,
+.sf-chat-reader.sf-fresh [data-role='omp.welcome']:has(.sf-slot) [data-role='omp.welcome.logo']::after {
+	display: none !important;
+	content: none !important;
+}
+
+/* Lockup: keep 52px height, tighten gap slightly since sprite reserves 18px on the right for fire */
+[data-role='omp.welcome.lockup'] {
+	height: 52px !important;
+	gap: 0 2px !important;
+	overflow: visible !important;
+}
+
+/* Light theme (default): mint pixel T-Rex + warm pixel fire (2x integer scale: 32x24 -> 64x48) */
+[data-role='omp.welcome.logo'],
+.sf-chat-reader [data-role='omp.welcome']:has(.sf-slot) [data-role='omp.welcome.logo'] {
+	width: 64px !important;
+	height: 48px !important;
+	background-image: url(rex-dino-fire.svg) !important;
+	background-size: 384px 48px !important;
+	background-position: 0px 0px;
+	background-repeat: no-repeat !important;
+	image-rendering: pixelated !important;
+	filter: drop-shadow(0 2px 6px rgb(0 0 0 / 20%)) !important;
+	animation: rex-fire-breath 3.2s steps(1, end) infinite !important;
+}
+
+/* Dark theme: aurora cyan/magenta/lavender pixel T-Rex + Dracula flame */
+[data-theme='dark'] [data-role='omp.welcome.logo'],
+[data-theme='dark'] .sf-chat-reader [data-role='omp.welcome']:has(.sf-slot) [data-role='omp.welcome.logo'] {
+	background-image: url(rex-dino-fire-dark.svg) !important;
+	filter:
+		drop-shadow(0 0 10px rgb(90 216 230 / 26%))
+		drop-shadow(0 2px 6px rgb(0 0 0 / 55%)) !important;
+}
+
+/* Pause fire animation when pane/window is unfocused or paused */
+.sf-chat-reader:is(.sf-blurred, .sf-unfocused, .sf-paused) [data-role='omp.welcome.logo'] {
+	animation-play-state: paused !important;
+}
+
+/* Spine chat mode badge: static single dino inside circular disc */
+.sf-chat-spine .sf-image[data-role='omp.welcome.logo'] {
+	width: var(--sp-disc) !important;
+	height: var(--sp-disc) !important;
+	background-image: url(rex-dino-pixel.svg) !important;
+	background-size: 20px 20px !important;
+	background-repeat: no-repeat !important;
+	background-position: center !important;
+	image-rendering: pixelated !important;
+	filter: none !important;
+	animation: none !important;
+}
+
+[data-theme='dark'] .sf-chat-spine .sf-image[data-role='omp.welcome.logo'] {
+	background-image: url(rex-dino-pixel-dark.svg) !important;
+}
+
+/* Replace "omp" wordmark with monospace "Rex" to pair with pixel dino */
+[data-role='omp.welcome.wordmark'],
+.sf-chat-console .sf-card[data-role='omp.welcome'] [data-role='omp.welcome.wordmark'] {
+	font-size: 0 !important;
+	line-height: 0 !important;
+	color: transparent !important;
+}
+
+[data-role='omp.welcome.wordmark'] > *,
+.sf-chat-console .sf-card[data-role='omp.welcome'] [data-role='omp.welcome.wordmark'] > * {
+	display: none !important;
+}
+
+[data-role='omp.welcome.wordmark']::before {
+	content: 'Rex';
+	display: inline-block;
+	font: 700 38px/0.9 var(--mono);
+	letter-spacing: -0.04em;
+	color: var(--t1);
+}
+
+.sf-chat-spine [data-role='omp.welcome.wordmark']::before {
+	font: 700 15px/28px var(--mono);
+	letter-spacing: -0.02em;
+}
+
+.sf-chat-console .sf-card[data-role='omp.welcome'] [data-role='omp.welcome.wordmark']::before {
+	font-family: var(--mono);
+	font-size: calc(var(--sf-fs) * 2.85);
+	font-weight: 700;
+	line-height: 0.9;
+}

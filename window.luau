@@ -1,0 +1,2 @@
+--!strict
+-- Rex Dino Logo plugin: loads styles.css globally into Tern surfaces.
