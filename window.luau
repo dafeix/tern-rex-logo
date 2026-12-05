@@ -185,7 +185,7 @@ local function apply_runtime_css()
 		table.insert(
 			chunks,
 			[[
-[data-role='omp.welcome.logo'] .sf-img-svg { display: block !important; }
+[data-role='omp.welcome.logo'] > * { display: block !important; }
 [data-role='omp.welcome.logo'],
 .sf-chat-reader [data-role='omp.welcome']:has(.sf-slot) [data-role='omp.welcome.logo'],
 [data-theme='dark'] [data-role='omp.welcome.logo'],
@@ -200,15 +200,35 @@ local function apply_runtime_css()
 }
 [data-role='omp.welcome.wordmark'],
 .sf-chat-console .sf-card[data-role='omp.welcome'] [data-role='omp.welcome.wordmark'] {
+	display: initial !important;
+	align-items: initial !important;
 	font-size: initial !important;
 	line-height: initial !important;
 	color: var(--t1) !important;
 }
 [data-role='omp.welcome.wordmark'] > *,
-.sf-chat-console .sf-card[data-role='omp.welcome'] [data-role='omp.welcome.wordmark'] > * {
+.sf-chat-console .sf-card[data-role='omp.welcome'] [data-role='omp.welcome.wordmark'] > *,
+.sf-chat-spine [data-role='omp.welcome.wordmark'] > * {
 	display: initial !important;
+	font-family: inherit !important;
+	font-size: inherit !important;
+	font-weight: inherit !important;
+	line-height: inherit !important;
+	letter-spacing: inherit !important;
+	text-transform: none !important;
+	color: var(--t1) !important;
+	margin-bottom: 0 !important;
+}
+[data-role='omp.welcome.wordmark'] > *::before,
+.sf-chat-console .sf-card[data-role='omp.welcome'] [data-role='omp.welcome.wordmark'] > *::before {
+	display: none !important;
+	content: none !important;
 }
 [data-role='omp.welcome.wordmark']::before {
+	display: none !important;
+	content: none !important;
+}
+[data-role='omp.welcome.lockup']:not(:has([data-role='omp.welcome.logo']))::before {
 	display: none !important;
 	content: none !important;
 }
@@ -242,7 +262,8 @@ local function apply_runtime_css()
 			[[
 .sf-dock.sf-paused .sf-col[data-role^='omp.editor']::after,
 .sf-chat-reader:is(.sf-blurred, .sf-unfocused, .sf-paused) [data-role='omp.welcome.logo'],
-.sf-chat-reader:is(.sf-blurred, .sf-unfocused, .sf-paused) [data-role='omp.welcome.wordmark']::before {
+.sf-chat-reader:is(.sf-blurred, .sf-unfocused, .sf-paused) [data-role='omp.welcome.wordmark']::before,
+.sf-chat-reader:is(.sf-blurred, .sf-unfocused, .sf-paused) [data-role='omp.welcome.lockup']:not(:has([data-role='omp.welcome.logo']))::before {
 	animation-play-state: running !important;
 }
 ]]

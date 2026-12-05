@@ -48,8 +48,8 @@
 	}
 }
 
-/* Hide default OMP SVG and the braille triangle morph overlay on the logo itself */
-[data-role='omp.welcome.logo'] .sf-img-svg,
+/* Hide default OMP SVG/raster/placeholder and the braille triangle morph overlay on the logo itself */
+[data-role='omp.welcome.logo'] > *,
 [data-role='omp.welcome.logo']::after,
 .sf-chat-reader.sf-fresh [data-role='omp.welcome']:has(.sf-slot) [data-role='omp.welcome.logo']::after {
 	display: none !important;
@@ -61,6 +61,56 @@
 	height: 52px !important;
 	gap: 0 2px !important;
 	overflow: visible !important;
+}
+
+/* ACP / custom agents (e.g. Pi, Codex, DSH) omit [data-role='omp.welcome.logo']: draw dino via lockup::before */
+[data-role='omp.welcome.lockup']:not(:has([data-role='omp.welcome.logo']))::before {
+	content: '';
+	display: block;
+	flex-shrink: 0;
+	width: 64px;
+	height: 48px;
+	background-image: url(rex-dino-fire.svg);
+	background-size: 384px 48px;
+	background-position: 0px 0px;
+	background-repeat: no-repeat;
+	image-rendering: pixelated;
+	filter: drop-shadow(0 2px 6px rgb(0 0 0 / 20%));
+	animation: rex-fire-breath 3.2s steps(1, end) infinite;
+}
+[data-theme='dark'] [data-role='omp.welcome.lockup']:not(:has([data-role='omp.welcome.logo']))::before {
+	background-image: url(rex-dino-fire-dark.svg);
+	filter:
+		drop-shadow(0 0 10px rgb(90 216 230 / 26%))
+		drop-shadow(0 2px 6px rgb(0 0 0 / 55%));
+}
+.sf-chat-reader:is(.sf-blurred, .sf-unfocused, .sf-paused) [data-role='omp.welcome.lockup']:not(:has([data-role='omp.welcome.logo']))::before {
+	animation-play-state: paused !important;
+}
+.sf-chat-spine [data-role='omp.welcome.lockup'] {
+	height: 28px !important;
+	gap: 0 8px !important;
+}
+.sf-chat-spine [data-role='omp.welcome.lockup']:not(:has([data-role='omp.welcome.logo']))::before {
+	position: absolute;
+	z-index: 1;
+	left: calc(-1 * var(--sp-gutter));
+	top: 0;
+	width: var(--sp-disc);
+	height: var(--sp-disc);
+	border-radius: 50%;
+	background-color: var(--sp-node);
+	background-image: url(rex-dino-pixel.svg);
+	background-size: 20px 20px;
+	background-position: center;
+	box-shadow:
+		inset 0 0 0 1px var(--l2),
+		0 0 0 4px rgb(from var(--accent) r g b/10%);
+	filter: none;
+	animation: none;
+}
+[data-theme='dark'] .sf-chat-spine [data-role='omp.welcome.lockup']:not(:has([data-role='omp.welcome.logo']))::before {
+	background-image: url(rex-dino-pixel-dark.svg);
 }
 
 /* Light theme (default): mint pixel T-Rex + warm pixel fire (2x scale: 32x24 -> 64x48) */
@@ -109,9 +159,11 @@
 	background-image: url(rex-dino-pixel-dark.svg) !important;
 }
 
-/* Replace "omp" wordmark with burning 2x pixel-art "REX" SVG (34x24 -> 68x48, -16px flame headroom) */
+/* Prefix burning 2x pixel-art "REX" SVG before the agent name ("REX-PI", "REX-OMP", ...) */
 [data-role='omp.welcome.wordmark'],
 .sf-chat-console .sf-card[data-role='omp.welcome'] [data-role='omp.welcome.wordmark'] {
+	display: inline-flex !important;
+	align-items: flex-end !important;
 	font-size: 0 !important;
 	line-height: 0 !important;
 	color: transparent !important;
@@ -119,12 +171,39 @@
 
 [data-role='omp.welcome.wordmark'] > *,
 .sf-chat-console .sf-card[data-role='omp.welcome'] [data-role='omp.welcome.wordmark'] > * {
-	display: none !important;
+	display: inline-flex !important;
+	align-items: baseline !important;
+	font-family: var(--mono) !important;
+	font-size: 25px !important;
+	font-weight: 700 !important;
+	line-height: 1 !important;
+	letter-spacing: 0.02em !important;
+	text-transform: uppercase !important;
+	color: #0F172A !important;
+	margin-bottom: 4px !important;
+}
+
+[data-theme='dark'] [data-role='omp.welcome.wordmark'] > *,
+[data-theme='dark'] .sf-chat-console .sf-card[data-role='omp.welcome'] [data-role='omp.welcome.wordmark'] > * {
+	color: #F1F5F9 !important;
+}
+
+[data-role='omp.welcome.wordmark'] > *::before,
+.sf-chat-console .sf-card[data-role='omp.welcome'] [data-role='omp.welcome.wordmark'] > *::before {
+	content: '-';
+	color: #94A3B8;
+	margin: 0 2px;
+}
+
+[data-theme='dark'] [data-role='omp.welcome.wordmark'] > *::before,
+[data-theme='dark'] .sf-chat-console .sf-card[data-role='omp.welcome'] [data-role='omp.welcome.wordmark'] > *::before {
+	color: #8BE9FD;
 }
 
 [data-role='omp.welcome.wordmark']::before {
 	content: '';
 	display: block;
+	flex-shrink: 0;
 	width: 68px;
 	height: 48px;
 	margin-top: -16px;
@@ -141,6 +220,10 @@
 	background-image: url(rex-wordmark-fire-dark.svg);
 }
 
+.sf-chat-spine [data-role='omp.welcome.wordmark'] {
+	align-items: center !important;
+}
+
 .sf-chat-spine [data-role='omp.welcome.wordmark']::before {
 	width: 31px;
 	height: 15px;
@@ -153,6 +236,17 @@
 
 [data-theme='dark'] .sf-chat-spine [data-role='omp.welcome.wordmark']::before {
 	background-image: url(rex-wordmark-dark.svg);
+}
+
+.sf-chat-spine [data-role='omp.welcome.wordmark'] > * {
+	font-size: 13px !important;
+	line-height: 1 !important;
+	margin-bottom: 0 !important;
+}
+
+.sf-chat-console .sf-card[data-role='omp.welcome'] [data-role='omp.welcome.wordmark'] > * {
+	font-size: calc(var(--sf-fs) * 1.9) !important;
+	margin-bottom: 4px !important;
 }
 
 /* ─── Composer Pixel T-Rex Pet (single dino above input, task-state animations) ─── */
